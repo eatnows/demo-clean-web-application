@@ -6,6 +6,6 @@ class AccountController(
     private val snedMoneyUseCase: SendMoneyUseCase,
 ) {
     fun process() {
-        this.snedMoneyUseCase.process()
+        this.snedMoneyUseCase.sendMoney()
     }
 }
