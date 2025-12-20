@@ -4,6 +4,7 @@ import com.eatnows.democleanwebapplication.account.application.port.`in`.SendMon
 import com.eatnows.democleanwebapplication.account.application.port.`in`.SendMoneyUseCase
 import com.eatnows.democleanwebapplication.account.application.port.out.LoadAccountPort
 import com.eatnows.democleanwebapplication.account.application.port.out.UpdateAccountStatePort
+import com.eatnows.democleanwebapplication.account.domain.Account
 import org.springframework.transaction.annotation.Transactional
 
 @Transactional
@@ -13,8 +14,13 @@ class SendMoneyService(
     private val updateAccountStatePort: UpdateAccountStatePort,
 ): SendMoneyUseCase {
     override fun sendMoney(sendMoneyCommand: SendMoneyCommand) {
-        // todo: 비즈니스 규칙 검증
+        requiredAccountExists(sendMoneyCommand.sourceAccountId)
+        requiredAccountExists(sendMoneyCommand.targetAccountId)
         // todo: 모델 상태 조작
         // todo: 출력값 반환
+    }
+
+    private fun requiredAccountExists(accountId: Account.AccountId) {
+        // todo: 비즈니스 규칙 검증
     }
 }

@@ -28,6 +28,7 @@ class Account private constructor(
         return Money.add(baselineBalance, activityWindow.calculateBalance(this.id))
     }
 
+    // 비즈니스 규칙 검증을 도메인 엔티티 내에 구현
     fun withdraw(money: Money, targetAccountId: AccountId): Boolean {
         if (!mayWithdraw(money)) {
             return false
